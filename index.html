@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy International Women's Day</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-gradient: radial-gradient(circle at top left, #f9e8ff 0%, #fce4ff 25%, #f8f0ff 50%, #f7e8ff 75%, #f0e6ff 100%);
+        --primary: #8b5cf6;
+        --primary-soft: rgba(139, 92, 246, 0.18);
+        --accent: #ec4899;
+        --accent-soft: rgba(236, 72, 153, 0.16);
+        --text-main: #1f1235;
+        --text-soft: #6b4b8a;
+        --white: #ffffff;
+        --card-bg: rgba(255, 255, 255, 0.9);
+        --shadow-soft: 0 22px 45px rgba(31, 18, 53, 0.15);
+        --radius-xl: 32px;
+        --radius-lg: 22px;
+        --radius-pill: 999px;
+        --transition-fast: 220ms ease-out;
+        --transition-slow: 480ms cubic-bezier(0.19, 1, 0.22, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: var(--text-main);
+        background: var(--bg-gradient);
+        position: relative;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+
+      .page-shell {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        padding: 18px 14px 32px;
+      }
+
+      .glass-frame {
+        width: 100%;
+        max-width: 1120px;
+        border-radius: var(--radius-xl);
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.9),
+            rgba(255, 255, 255, 0.78)
+          );
+        box-shadow: var(--shadow-soft);
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      @media (min-width: 768px) {
+        .glass-frame {
+          padding: 30px 34px 40px;
+          margin: 18px 0;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .glass-frame {
+          padding: 40px 44px 48px;
+        }
+      }
+
+      .floating-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(0);
+        opacity: 0.28;
+        pointer-events: none;
+        mix-blend-mode: screen;
+      }
+
+      .floating-orb--purple {
+        background: radial-gradient(circle, #c4b5fd 0%, rgba(196, 181, 253, 0) 60%);
+        width: 360px;
+        height: 360px;
+        top: -80px;
+        right: -120px;
+      }
+
+      .floating-orb--pink {
+        background: radial-gradient(circle, #f9a8d4 0%, rgba(249, 168, 212, 0) 60%);
+        width: 280px;
+        height: 280px;
+        bottom: -80px;
+        left: -120px;
+      }
+
+      .sparkle-layer {
+        position: absolute;
+        inset: -40px;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .sparkle {
+        position: absolute;
+        font-size: 18px;
+        color: #f472b6;
+        opacity: 0.25;
+        animation: floatUp var(--duration) linear infinite;
+        filter: drop-shadow(0 8px 16px rgba(236, 72, 153, 0.5));
+      }
+
+      .sparkle--alt {
+        color: #a855f7;
+        opacity: 0.32;
+        filter: drop-shadow(0 8px 16px rgba(168, 85, 247, 0.5));
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translate3d(var(--x-offset, 0), 20vh, 0) scale(0.8);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.4;
+        }
+        60% {
+          opacity: 0.55;
+        }
+        90% {
+          opacity: 0;
+        }
+        100% {
+          transform: translate3d(
+              calc(var(--x-offset, 0) + 10px),
+              -15vh,
+              0
+            )
+            scale(1.02);
+        }
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 26px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .brand-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 12px;
+        border-radius: var(--radius-pill);
+        background: linear-gradient(
+          120deg,
+          rgba(139, 92, 246, 0.08),
+          rgba(236, 72, 153, 0.07)
+        );
+        border: 1px solid rgba(139, 92, 246, 0.14);
+        backdrop-filter: blur(14px);
+      }
+
+      .brand-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        background: conic-gradient(
+          from 160deg,
+          #ec4899,
+          #f97316,
+          #facc15,
+          #22c55e,
+          #3b82f6,
+          #a855f7,
+          #ec4899
+        );
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 16px;
+        box-shadow: 0 10px 22px rgba(139, 92, 246, 0.35);
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .brand-text span:first-child {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #a855f7;
+        font-weight: 600;
+      }
+
+      .brand-text span:last-child {
+        font-size: 13px;
+        color: var(--text-soft);
+      }
+
+      .music-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: var(--radius-pill);
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(14px);
+        font-size: 13px;
+        color: var(--text-soft);
+        cursor: pointer;
+        transition: background var(--transition-fast),
+          transform 120ms ease-out,
+          box-shadow 120ms ease-out,
+          border-color var(--transition-fast),
+          color var(--transition-fast);
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      }
+
+      .music-toggle:hover {
+        background: rgba(255, 255, 255, 0.98);
+        transform: translateY(-1px);
+        box-shadow: 0 16px 35px rgba(15, 23, 42, 0.12);
+      }
+
+      .music-toggle[data-active="true"] {
+        border-color: rgba(139, 92, 246, 0.5);
+        color: var(--primary);
+      }
+
+      .music-toggle-icon {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 30% 0, #e879f9, #a855f7);
+        color: white;
+        font-size: 13px;
+      }
+
+      .music-toggle span.label {
+        white-space: nowrap;
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+        gap: 26px;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .hero-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: var(--radius-pill);
+        background: var(--primary-soft);
+        color: var(--primary);
+        font-weight: 500;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+
+      .hero-label-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: radial-gradient(circle, #f97316, #ec4899);
+        box-shadow: 0 0 0 6px rgba(248, 113, 113, 0.18);
+      }
+
+      .hero-title {
+        font-family: "Playfair Display", "Times New Roman", serif;
+        font-weight: 600;
+        font-size: clamp(2.3rem, 3.1vw + 1.4rem, 3.2rem);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        margin-bottom: 14px;
+        color: #111827;
+      }
+
+      .hero-title span.highlight {
+        background: linear-gradient(120deg, #ec4899, #a855f7);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        white-space: nowrap;
+      }
+
+      .hero-subtitle {
+        font-size: 0.98rem;
+        color: var(--text-soft);
+        max-width: 460px;
+        line-height: 1.6;
+        margin-bottom: 10px;
+      }
+
+      .hero-typing {
+        font-size: 0.9rem;
+        color: #7c3aed;
+        max-width: 520px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+        min-height: 1.6em;
+        white-space: pre-wrap;
+        border-right: 2px solid rgba(124, 58, 237, 0.7);
+        padding-right: 4px;
+        animation: blinkCaret 0.9s step-end infinite;
+      }
+
+      @keyframes blinkCaret {
+        0%,
+        100% {
+          border-color: transparent;
+        }
+        50% {
+          border-color: rgba(124, 58, 237, 0.9);
+        }
+      }
+
+      .hero-footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .hero-from-pill {
+        margin-top: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 12px;
+        border-radius: var(--radius-pill);
+        background: rgba(139, 92, 246, 0.08);
+        color: #4c1d95;
+        font-size: 0.82rem;
+        font-weight: 500;
+      }
+
+      .btn-primary {
+        padding: 10px 24px;
+        border-radius: var(--radius-pill);
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: white;
+        background: linear-gradient(120deg, #ec4899, #a855f7);
+        box-shadow: 0 14px 30px rgba(168, 85, 247, 0.4);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: transform 120ms ease-out, box-shadow 120ms ease-out,
+          filter 200ms ease-out;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px) scale(1.01);
+        box-shadow: 0 20px 40px rgba(168, 85, 247, 0.55);
+        filter: brightness(1.03);
+      }
+
+      .btn-primary:active {
+        transform: translateY(0) scale(0.99);
+        box-shadow: 0 8px 18px rgba(79, 70, 229, 0.4);
+      }
+
+      .btn-primary .spark {
+        font-size: 15px;
+      }
+
+      .hero-note {
+        font-size: 12px;
+        color: var(--text-soft);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: var(--radius-pill);
+        background: rgba(248, 250, 252, 0.9);
+      }
+
+      .hero-note-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #22c55e;
+        box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.2);
+      }
+
+      .hero-visual {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero-card {
+        width: 100%;
+        max-width: 420px;
+        border-radius: 26px;
+        padding: 20px 20px 18px;
+        background: radial-gradient(circle at 0 0, #fce7f3, #e0e7ff);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 22px 44px rgba(79, 70, 229, 0.32);
+      }
+
+      .hero-card-inner {
+        border-radius: 20px;
+        padding: 18px 18px 14px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-quote {
+        font-size: 0.9rem;
+        color: var(--text-soft);
+        line-height: 1.6;
+        margin-bottom: 12px;
+      }
+
+      .hero-quote strong {
+        color: #111827;
+      }
+
+      .hero-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        color: #6b21a8;
+      }
+
+      .hero-badge {
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        background: rgba(249, 168, 212, 0.18);
+        color: #9d174d;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .hero-floral-ring {
+        position: absolute;
+        width: 190px;
+        height: 190px;
+        border-radius: 50%;
+        border: 1.5px dashed rgba(248, 113, 113, 0.45);
+        right: -50px;
+        top: 50%;
+        transform: translateY(-50%) rotate(-6deg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.95;
+      }
+
+      .hero-floral-ring-inner {
+        width: 78%;
+        height: 78%;
+        border-radius: 50%;
+        border: 1px solid rgba(168, 85, 247, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+      }
+
+      .hero-floral-text {
+        position: absolute;
+        width: 100%;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #be185d;
+        text-align: center;
+        bottom: -14px;
+      }
+
+      .content {
+        display: grid;
+        gap: 22px;
+      }
+
+      @media (min-width: 920px) {
+        .content {
+          grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+        }
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: var(--radius-lg);
+        padding: 18px 18px 20px;
+        box-shadow: 0 16px 38px rgba(148, 163, 184, 0.2);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(226, 232, 240, 0.9);
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at top left,
+          rgba(236, 72, 153, 0.12),
+          transparent 55%
+        );
+        opacity: 0.8;
+        pointer-events: none;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .card-tag {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #a855f7;
+        font-weight: 600;
+      }
+
+      .card-pill {
+        padding: 3px 10px;
+        border-radius: var(--radius-pill);
+        background: rgba(216, 180, 254, 0.2);
+        font-size: 11px;
+        color: #6d28d9;
+      }
+
+      .card-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.12rem;
+        margin-bottom: 8px;
+        color: #111827;
+        position: relative;
+        z-index: 1;
+      }
+
+      .card-body {
+        font-size: 0.94rem;
+        color: var(--text-soft);
+        line-height: 1.7;
+        position: relative;
+        z-index: 1;
+      }
+
+      .card-signature {
+        margin-top: 10px;
+        font-size: 0.86rem;
+        color: #4c1d95;
+        font-weight: 500;
+      }
+
+      .friend-card {
+        border-radius: var(--radius-lg);
+        background: radial-gradient(circle at 0 0, #fee2f2, #e0f2fe);
+        padding: 18px 18px 20px;
+        box-shadow: 0 18px 40px rgba(14, 116, 144, 0.28);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .friend-card-inner {
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.96);
+        padding: 14px 14px 12px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .friend-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        background: rgba(59, 130, 246, 0.06);
+        font-size: 11px;
+        color: #1d4ed8;
+        margin-bottom: 8px;
+      }
+
+      .friend-title {
+        font-size: 0.96rem;
+        font-weight: 600;
+        color: #0f172a;
+        margin-bottom: 6px;
+      }
+
+      .friend-body {
+        font-size: 0.9rem;
+        color: #475569;
+        line-height: 1.6;
+      }
+
+      .friend-badge {
+        position: absolute;
+        bottom: 14px;
+        right: 16px;
+        font-size: 11px;
+        color: #9f1239;
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        background: rgba(251, 113, 133, 0.16);
+      }
+
+      .friend-flower {
+        position: absolute;
+        font-size: 40px;
+        opacity: 0.9;
+        right: -8px;
+        top: -6px;
+        transform: rotate(8deg);
+      }
+
+      .interactive {
+        margin-top: 12px;
+        padding: 18px 18px 16px;
+        border-radius: var(--radius-lg);
+        background: linear-gradient(135deg, #ede9fe, #fdf2ff);
+        border: 1px solid rgba(196, 181, 253, 0.9);
+        box-shadow: 0 18px 40px rgba(88, 28, 135, 0.35);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .interactive-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+        font-size: 0.92rem;
+        color: #4b0082;
+        font-weight: 500;
+      }
+
+      .interactive-sub {
+        font-size: 0.85rem;
+        color: #6b21a8;
+        margin-bottom: 10px;
+      }
+
+      .interactive-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        justify-content: flex-start;
+      }
+
+      .interactive-pill {
+        padding: 4px 11px;
+        border-radius: var(--radius-pill);
+        background: rgba(79, 70, 229, 0.12);
+        font-size: 0.78rem;
+        color: #312e81;
+      }
+
+      .footer {
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(226, 232, 240, 0.8);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.86rem;
+        color: var(--text-soft);
+      }
+
+      .footer-quote {
+        max-width: 480px;
+        line-height: 1.6;
+      }
+
+      .footer-tag {
+        padding: 4px 11px;
+        border-radius: var(--radius-pill);
+        background: rgba(15, 23, 42, 0.03);
+        font-size: 0.78rem;
+        color: #4b5563;
+      }
+
+      .scroll-fade {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity var(--transition-slow), transform var(--transition-slow);
+      }
+
+      .scroll-fade.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      #surprise-modal {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(15, 23, 42, 0.28);
+        z-index: 30;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 220ms ease-out;
+      }
+
+      #surprise-modal.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .modal-dialog {
+        width: 100%;
+        max-width: 420px;
+        margin: 0 18px;
+        border-radius: 24px;
+        background: radial-gradient(circle at 0 0, #fce7f3, #eff6ff);
+        box-shadow: 0 24px 55px rgba(15, 23, 42, 0.5);
+        transform: translateY(18px) scale(0.96);
+        opacity: 0;
+        transition: transform var(--transition-slow), opacity var(--transition-slow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      #surprise-modal.is-open .modal-dialog {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+
+      .modal-inner {
+        border-radius: 20px;
+        margin: 8px;
+        padding: 18px 18px 16px;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(16px);
+      }
+
+      .modal-sparkles {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .modal-spark {
+        position: absolute;
+        font-size: 20px;
+        opacity: 0;
+        animation: modalPop 1.3s ease-out forwards;
+      }
+
+      .modal-spark--delay-1 {
+        animation-delay: 0.1s;
+      }
+
+      .modal-spark--delay-2 {
+        animation-delay: 0.25s;
+      }
+
+      .modal-spark--delay-3 {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes modalPop {
+        0% {
+          transform: scale(0.6) translateY(16px);
+          opacity: 0;
+        }
+        40% {
+          transform: scale(1.05) translateY(0);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1) translateY(-6px);
+          opacity: 0;
+        }
+      }
+
+      .modal-label {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #7c3aed;
+        margin-bottom: 6px;
+      }
+
+      .modal-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        color: #111827;
+        margin-bottom: 6px;
+      }
+
+      .modal-body {
+        font-size: 0.95rem;
+        color: #4b5563;
+        line-height: 1.7;
+        margin-bottom: 14px;
+      }
+
+      .modal-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .modal-note {
+        font-size: 0.8rem;
+        color: #6b21a8;
+      }
+
+      .modal-close-btn {
+        border-radius: var(--radius-pill);
+        padding: 7px 14px;
+        border: none;
+        background: #4f46e5;
+        color: white;
+        font-size: 0.82rem;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 14px 30px rgba(79, 70, 229, 0.55);
+        transition: transform 120ms ease-out, box-shadow 120ms ease-out,
+          filter 200ms ease-out;
+      }
+
+      .modal-close-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 18px 38px rgba(55, 48, 163, 0.6);
+        filter: brightness(1.02);
+      }
+
+      .modal-close-btn:active {
+        transform: translateY(0);
+        box-shadow: 0 10px 20px rgba(55, 48, 163, 0.45);
+      }
+
+      @media (max-width: 640px) {
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+
+        .hero-card {
+          max-width: 100%;
+        }
+
+        .hero-floral-ring {
+          display: none;
+        }
+
+        .friend-badge {
+          position: static;
+          margin-top: 10px;
+          display: inline-flex;
+        }
+
+        .footer {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="glass-frame">
+        <div class="floating-orb floating-orb--purple"></div>
+        <div class="floating-orb floating-orb--pink"></div>
+        <div class="sparkle-layer" id="sparkle-layer"></div>
+
+        <header>
+          <div class="brand-mark scroll-fade">
+            <div class="brand-icon">♀</div>
+            <div class="brand-text">
+              <span>Women's Day</span>
+              <span>From Raghav (saap) to friends</span>
+            </div>
+          </div>
+
+          <button class="music-toggle" id="music-toggle" type="button" data-active="false">
+            <div class="music-toggle-icon" id="music-icon">♪</div>
+            <span class="label" id="music-label">Play soft background music</span>
+          </button>
+          <audio id="bg-music" loop>
+            <source src="https://cdn.pixabay.com/download/audio/2023/08/09/audio_7f4c4e5a2d.mp3?filename=beautiful-ambient-piano-soundscape-whisper-135179.mp3" type="audio/mpeg" />
+          </audio>
+        </header>
+
+        <main>
+          <section class="hero">
+            <div class="hero-text scroll-fade">
+              <div class="hero-label">
+                <span class="hero-label-dot"></span>
+                March 8 • International Women's Day
+              </div>
+              <h1 class="hero-title">
+                Happy International Women’s Day
+                <span class="highlight">💜</span>
+              </h1>
+              <p class="hero-subtitle">
+                Celebrating the strength, kindness, and brilliance of amazing women —
+                today and every day.
+              </p>
+              <p class="hero-typing" id="typing-text"></p>
+              <div class="hero-from-pill">
+                <span>From your friend,</span>
+                <span><strong>Raghav (saap)</strong></span>
+              </div>
+              <div class="hero-footer">
+                <button class="btn-primary" id="surprise-button" type="button">
+                  <span>Click for a Surprise</span>
+                  <span class="spark">💫</span>
+                </button>
+                <div class="hero-note">
+                  <span class="hero-note-dot"></span>
+                  A gentle reminder from a friend: you are appreciated more than you know.
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-visual scroll-fade">
+              <div class="hero-card">
+                <div class="hero-card-inner">
+                  <p class="hero-quote">
+                    <strong>To every woman</strong> whose courage, compassion, and
+                    quiet resilience light up the world — this day is for you.
+                  </p>
+                  <div class="hero-meta">
+                    <span>With respect & admiration</span>
+                    <span class="hero-badge">You are remarkable ✨</span>
+                  </div>
+                </div>
+                <div class="hero-floral-ring">
+                  <div class="hero-floral-ring-inner">
+                    🌸
+                    <span class="hero-floral-text">
+                      strength • kindness • brilliance
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="content">
+            <article class="card scroll-fade">
+              <div class="card-header">
+                <span class="card-tag">Personal Message</span>
+                <span class="card-pill">From the heart</span>
+              </div>
+              <h2 class="card-title">To all the incredible women</h2>
+              <p class="card-body">
+                To all the incredible women in my life — thank you for your strength,
+                kindness, and inspiration. The world becomes brighter because of you.
+                Keep shining, keep inspiring, and never stop believing in your power.
+              </p>
+              <p class="card-signature">— Your friend</p>
+            </article>
+
+            <div class="friend-card scroll-fade">
+              <div class="friend-card-inner">
+                <div class="friend-chip">
+                  <span>Special Friend</span>
+                  <span>🤝</span>
+                </div>
+                <h2 class="friend-title">To my amazing friend</h2>
+                <p class="friend-body">
+                  To my amazing friend — you are strong, intelligent, and capable of
+                  achieving anything. Never forget how special you are.
+                </p>
+                <div class="friend-badge">You matter more than you know</div>
+              </div>
+              <div class="friend-flower">🌷</div>
+            </div>
+          </section>
+
+          <section class="interactive scroll-fade">
+            <div class="interactive-header">
+              <span>One more little surprise</span>
+              <span>💫</span>
+            </div>
+            <p class="interactive-sub">
+              Whenever you need a reminder of your worth, tap the button below and
+              let this gentle note warm your heart.
+            </p>
+            <div class="interactive-cta">
+              <button class="btn-primary" id="surprise-button-secondary" type="button">
+                <span>Click for a Surprise</span>
+                <span class="spark">💫</span>
+              </button>
+              <span class="interactive-pill">You are appreciated today & always</span>
+            </div>
+          </section>
+
+          <footer class="footer scroll-fade">
+            <p class="footer-quote">
+              With respect and appreciation for every woman making the world better.
+            </p>
+            <span class="footer-tag">
+              Made with gratitude • Share this page to brighten someone's day
+            </span>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <div id="surprise-modal" aria-hidden="true">
+      <div class="modal-dialog" role="dialog" aria-modal="true">
+        <div class="modal-sparkles">
+          <span class="modal-spark modal-spark--delay-1" style="top: 18%; left: 18%;">✨</span>
+          <span class="modal-spark modal-spark--delay-2" style="top: 10%; right: 20%;">💜</span>
+          <span class="modal-spark modal-spark--delay-3" style="bottom: 16%; left: 30%;">🌸</span>
+        </div>
+        <div class="modal-inner">
+          <div class="modal-label">A gentle reminder</div>
+          <h2 class="modal-title">You are appreciated 💜</h2>
+          <p class="modal-body">
+            You are appreciated today and every day. Happy Women's Day!
+          </p>
+          <div class="modal-footer">
+            <p class="modal-note">
+              Keep shining — the world needs your light.
+            </p>
+            <button class="modal-close-btn" id="modal-close" type="button">
+              <span>Close</span>
+              <span>✿</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const sparkleLayer = document.getElementById("sparkle-layer");
+
+      const typingTextEl = document.getElementById("typing-text");
+      const typingMessage =
+        "Every woman is a story of courage, strength, and grace.";
+      let typingIndex = 0;
+
+      function createSparkles(count) {
+        const width = sparkleLayer.offsetWidth || window.innerWidth;
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("span");
+          const isAlt = Math.random() > 0.5;
+          el.className = "sparkle" + (isAlt ? " sparkle--alt" : "");
+          el.textContent = Math.random() > 0.5 ? "✿" : "✨";
+          const left = Math.random() * 100;
+          const delay = Math.random() * -18;
+          const duration = 16 + Math.random() * 10;
+          const xOffset = (Math.random() - 0.5) * (width * 0.18);
+          el.style.left = left + "%";
+          el.style.setProperty("--x-offset", xOffset.toFixed(0) + "px");
+          el.style.animationDelay = delay.toFixed(1) + "s";
+          el.style.setProperty("--duration", duration.toFixed(1) + "s");
+          sparkleLayer.appendChild(el);
+        }
+      }
+
+      function startTyping() {
+        if (!typingTextEl) return;
+        typingIndex = 0;
+        typingTextEl.textContent = "";
+        typeNextChar();
+      }
+
+      function typeNextChar() {
+        if (!typingTextEl) return;
+        if (typingIndex <= typingMessage.length) {
+          typingTextEl.textContent = typingMessage.slice(0, typingIndex);
+          typingIndex++;
+          setTimeout(typeNextChar, 45);
+        } else {
+          typingTextEl.style.borderRightColor = "transparent";
+        }
+      }
+
+      window.addEventListener("load", () => {
+        createSparkles(24);
+        startTyping();
+      });
+
+      const scrollFadeEls = document.querySelectorAll(".scroll-fade");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.18 }
+      );
+      scrollFadeEls.forEach((el) => observer.observe(el));
+
+      const surpriseButton = document.getElementById("surprise-button");
+      const surpriseButtonSecondary = document.getElementById(
+        "surprise-button-secondary"
+      );
+      const modal = document.getElementById("surprise-modal");
+      const modalClose = document.getElementById("modal-close");
+
+      function openModal() {
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+      }
+
+      surpriseButton.addEventListener("click", openModal);
+      surpriseButtonSecondary.addEventListener("click", openModal);
+      modalClose.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+      const musicToggle = document.getElementById("music-toggle");
+      const musicIcon = document.getElementById("music-icon");
+      const musicLabel = document.getElementById("music-label");
+      const bgMusic = document.getElementById("bg-music");
+
+      let isMusicPlaying = false;
+
+      async function toggleMusic() {
+        if (!bgMusic) return;
+        try {
+          if (!isMusicPlaying) {
+            await bgMusic.play();
+            isMusicPlaying = true;
+            musicToggle.dataset.active = "true";
+            musicIcon.textContent = "♫";
+            musicLabel.textContent = "Pause background music";
+          } else {
+            bgMusic.pause();
+            isMusicPlaying = false;
+            musicToggle.dataset.active = "false";
+            musicIcon.textContent = "♪";
+            musicLabel.textContent = "Play soft background music";
+          }
+        } catch (err) {
+          console.error("Unable to start audio playback:", err);
+        }
+      }
+
+      musicToggle.addEventListener("click", toggleMusic);
+    </script>
+  </body>
+</html>
+
